@@ -20,7 +20,6 @@ pub struct Message {
 const MARA: u32 = 0x52367a;
 const ELI: u32 = 0x24576a;
 pub const YOU: u32 = 0x2f4575;
-pub const SESSION_NAME: &str = "Jamie Diaz";
 pub const SESSION_INITIALS: &str = "JD";
 
 pub const PERSONAL_CHATS: &[Conversation] = &[

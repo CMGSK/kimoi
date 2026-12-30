@@ -3,8 +3,8 @@ use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
-use crate::preview::{SESSION_INITIALS, SESSION_NAME, YOU};
-use crate::theme::{MUTED, RAISED, TEXT, avatar, navigation_button};
+use crate::account::Account;
+use crate::theme::{MUTED, RAISED, TEXT, navigation_button};
 
 pub const HEIGHT: Pixels = px(48.);
 
@@ -12,6 +12,7 @@ pub struct TopBar {
     options_open: bool,
     options_focus: FocusHandle,
     quit_focus: FocusHandle,
+    account: Entity<Account>,
 }
 
 impl TopBar {
@@ -20,6 +21,7 @@ impl TopBar {
             options_open: false,
             options_focus: cx.focus_handle(),
             quit_focus: cx.focus_handle(),
+            account: cx.new(|_| Account::new()),
         }
     }
 
@@ -54,6 +56,7 @@ impl Render for TopBar {
                     .px(px(20.))
                     .child(
                         div()
+                            .flex_none()
                             .text_size(px(12.))
                             .text_color(rgb(MUTED))
                             .child("Offline preview"),
@@ -61,6 +64,7 @@ impl Render for TopBar {
                     .child(
                         div()
                             .flex()
+                            .min_w_0()
                             .items_center()
                             .gap(px(12.))
                             .child(
@@ -110,15 +114,7 @@ impl Render for TopBar {
                                         )
                                     }),
                             )
-                            .child(
-                                div()
-                                    .flex()
-                                    .items_center()
-                                    .gap(px(8.))
-                                    .text_size(px(13.))
-                                    .child(SESSION_NAME)
-                                    .child(avatar(SESSION_INITIALS, YOU, 28.)),
-                            ),
+                            .child(self.account.clone()),
                     ),
             )
     }
